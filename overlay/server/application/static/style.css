@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a2e1a;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 1.5em;
+    font-weight: normal;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+h3 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #ccc;
+    text-align: center;
+}
+
+.main-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.tree-container {
+    position: relative;
+    width: 350px;
+    height: 400px;
+}
+
+.tree {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Tree triangles */
+.tree-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 120px solid #2d5a2d;
+}
+
+.tree-middle {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-bottom: 150px solid #2d5a2d;
+}
+
+.tree-bottom {
+    position: absolute;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-bottom: 180px solid #2d5a2d;
+}
+
+/* Trunk */
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 60px;
+    background-color: #8B4513;
+}
+
+.light {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #333;
+    transition: all 0.3s ease;
+}
+
+#led-0 { background-color: #333; }
+#led-1 { background-color: #333; }
+#led-2 { background-color: #333; }
+#led-3 { background-color: #333; }
+#led-4 { background-color: #333; }
+#led-5 { background-color: #333; }
+#led-6 { background-color: #333; }
+#led-7 { background-color: #333; }
+#led-8 { background-color: #333; }
+#led-9 { background-color: #333; }
+#led-10 { background-color: #333; }
+#led-11 { background-color: #333; }
+#led-12 { background-color: #333; }
+#led-13 { background-color: #333; }
+#led-14 { background-color: #333; }
+#led-15 { background-color: #333; }
+#led-16 { background-color: #333; }
+#led-17 { background-color: #333; }
+#led-18 { background-color: #333; }
+#led-19 { background-color: #333; }
+
+#led-0.on { background-color: yellow; box-shadow: 0 0 15px 5px yellow; }
+#led-1.on { background-color: lime; box-shadow: 0 0 15px 5px lime; }
+#led-2.on { background-color: red; box-shadow: 0 0 15px 5px red; }
+#led-3.on { background-color: cyan; box-shadow: 0 0 15px 5px cyan; }
+#led-4.on { background-color: magenta; box-shadow: 0 0 15px 5px magenta; }
+#led-5.on { background-color: yellow; box-shadow: 0 0 15px 5px yellow; }
+#led-6.on { background-color: blue; box-shadow: 0 0 15px 5px blue; }
+#led-7.on { background-color: red; box-shadow: 0 0 15px 5px red; }
+#led-8.on { background-color: lime; box-shadow: 0 0 15px 5px lime; }
+#led-9.on { background-color: cyan; box-shadow: 0 0 15px 5px cyan; }
+#led-10.on { background-color: yellow; box-shadow: 0 0 15px 5px yellow; }
+#led-11.on { background-color: magenta; box-shadow: 0 0 15px 5px magenta; }
+#led-12.on { background-color: blue; box-shadow: 0 0 15px 5px blue; }
+#led-13.on { background-color: red; box-shadow: 0 0 15px 5px red; }
+#led-14.on { background-color: lime; box-shadow: 0 0 15px 5px lime; }
+#led-15.on { background-color: yellow; box-shadow: 0 0 15px 5px yellow; }
+#led-16.on { background-color: cyan; box-shadow: 0 0 15px 5px cyan; }
+#led-17.on { background-color: magenta; box-shadow: 0 0 15px 5px magenta; }
+#led-18.on { background-color: red; box-shadow: 0 0 15px 5px red; }
+#led-19.on { background-color: blue; box-shadow: 0 0 15px 5px blue; }
+
+/* GPIO Panel */
+.gpio-panel {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.gpio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.gpio-btn {
+    width: 50px;
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #444;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gpio-btn:hover {
+    background-color: #555;
+}
+
+.gpio-btn.on {
+    background-color: #4CAF50;
+    box-shadow: 0 0 10px #4CAF50;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-start {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-stop {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-pattern {
+    background-color: #2196F3;
+    color: white;
+}

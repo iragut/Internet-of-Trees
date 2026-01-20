@@ -1,0 +1,30 @@
+#!/bin/sh
+
+DAEMON=/server/application/app.py
+PIDFILE=/var/run/webserver.pid
+LOGFILE=/var/log/webserver.log
+
+case "$1" in
+    start)
+        echo "Starting web server..."
+        cd /server/application
+        start-stop-daemon -S -b -m -p $PIDFILE \
+            -x /usr/bin/python3 -- $DAEMON >> $LOGFILE 2>&1
+        ;;
+    stop)
+        echo "Stopping web server..."
+        start-stop-daemon -K -p $PIDFILE
+        rm -f $PIDFILE
+        ;;
+    restart)
+        $0 stop
+        sleep 1
+        $0 start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0

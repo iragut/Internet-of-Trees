@@ -1,0 +1,5 @@
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+
+Port 22
